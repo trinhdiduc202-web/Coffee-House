@@ -1,0 +1,288 @@
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Reset link */
+a {
+    text-decoration: none;
+}
+
+/* ================= NAV ================= */
+
+.navMenu {
+    position: relative;
+    display: inline-block;
+}
+
+.menuBtn {
+    border: none;
+    border-radius: 8px;
+    padding: 6px 8px;
+    cursor: pointer;
+    background: transparent;
+}
+
+.menuDropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    border-radius: 8px;
+    padding: 8px;
+    background-color: #faedcd;
+    min-width: 150px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.navMenu:hover .menuDropdown {
+    display: block;
+}
+
+.menuDropdownCart {
+    display: block;
+    padding: 8px;
+    border-radius: 6px;
+    color: #432818;
+}
+
+.menuDropdownCart:hover {
+    background-color: #d4a373;
+}
+
+/* ================= HERO ================= */
+
+.titleContainer {
+    color: #432818;
+    text-align: center;
+}
+
+.titleCard {
+    text-decoration: underline;
+    font-style: oblique;
+    padding: 6px;
+}
+
+.btnTitle {
+    display: inline-block;
+    border-radius: 8px;
+    background-color: #432818;
+    color: #ffe6a7;
+    padding: 8px 12px;
+    margin: 6px;
+    transition: 0.3s;
+    cursor: pointer;
+    box-shadow: 2px 2px 6px #432818;
+}
+
+.btnTitle:hover {
+    transform: scale(1.05);
+}
+
+.btnTitle:active {
+    transform: scale(0.95);
+}
+
+/* ================= FILTER ================= */
+
+.filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px;
+}
+
+.filterBtn {
+    border-radius: 8px;
+    background-color: whitesmoke;
+    color: #432818;
+    padding: 8px 12px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.filterBtn:hover {
+    transform: scale(1.05);
+    background-color: #2e1e14;
+    color: #faedcd;
+}
+
+.filterBtn.active {
+    background-color: #2e1e14;
+    color: #faedcd;
+}
+
+/* ================= MAIN LAYOUT ================= */
+
+.mainLayout {
+    display: grid;
+
+    /* BUG CỦA BẠN: bỏ dấu , */
+    grid-template-columns: 3fr 1fr;
+
+    gap: 20px;
+    padding: 20px;
+    align-items: start;
+}
+
+/* ================= MENU LIST ================= */
+.menuSection {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.listCardContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+.listCard {
+    border-radius: 12px;
+    box-shadow: 0px 8px 12px #2e1e14;
+    padding: 20px;
+    text-align: center;
+    transition: 0.4s;
+
+    display: flex;
+    flex-direction: column;
+    min-height: 600px;
+}
+
+.listCard:hover {
+    transform: scale(1.02);
+}
+
+.listCard img {
+    width: 100%;
+    height: 320px;
+    border-radius: 16px;
+    object-fit: cover;
+}
+
+.listCard p {
+    flex: 1;
+}
+
+.addBtn {
+    border-radius: 8px;
+    background-color: #2e1e14;
+    color: #faedcd;
+    padding: 8px;
+    cursor: pointer;
+    border: none;
+    margin-top: auto;
+}
+
+.addBtn:hover {
+    opacity: 0.9;
+}
+
+/* ================= CART ================= */
+
+.cartContainer {
+    border-radius: 12px;
+    padding: 20px;
+    background-color: #fffaf0;
+    box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.15);
+
+    position: sticky;
+    top: 20px;
+}
+
+.cartItem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 12px;
+}
+
+.cartItem img {
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.cartControls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cartControls button {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.checkoutBtn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: #432818;
+    color: white;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: 0.3s;
+}
+
+.checkoutBtn:hover {
+    transform: scale(1.02);
+}
+
+.removeitemBtn {
+    border: none;
+    color: red;
+    transition: 0.3s;
+    cursor: pointer;
+    background-color: none;
+}
+
+.removeitemBtn:hover {
+    transform: scale(1.05);
+}
+
+/* ================= TOAST ================= */
+#toastBox {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 999;
+}
+
+.toast {
+    min-width: 280px;
+    margin-bottom: 10px;
+    padding: 14px 18px;
+    border-radius: 8px;
+    color: white;
+    font-weight: 500;
+    animation: slideIn 0.3s ease;
+}
+
+.toast.success {
+    background-color: #56bb5b;
+}
+
+.toast.error {
+    background-color: #ce5656;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
